@@ -1,22 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstlast_bonus.c                                 :+:      :+:    :+:   */
+/*   ft_tolower.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jucoelho <juliacoelhobrandao@gmail.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/28 21:14:35 by jucoelho          #+#    #+#             */
-/*   Updated: 2025/06/02 21:32:42 by jucoelho         ###   ########.fr       */
+/*   Created: 2024/10/25 16:03:45 by jucoelho          #+#    #+#             */
+/*   Updated: 2024/10/25 20:09:20 by jucoelho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
-
-t_list	*ft_lstlast(t_list *lst)
+int	ft_tolower(int c)
 {
-	if (lst == NULL)
-		return (NULL);
-	while (lst->next != NULL)
-		lst = lst->next;
-	return (lst);
+	if (c >= 65 && c <= 90)
+	{
+		c = c +32;
+	}
+	return (c);
 }

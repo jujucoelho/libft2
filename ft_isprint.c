@@ -1,19 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstadd_front_bonus.c                            :+:      :+:    :+:   */
+/*   ft_isprint.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jucoelho <juliacoelhobrandao@gmail.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/28 21:03:51 by jucoelho          #+#    #+#             */
-/*   Updated: 2025/06/02 20:37:45 by jucoelho         ###   ########.fr       */
+/*   Created: 2024/10/24 15:43:39 by jucoelho          #+#    #+#             */
+/*   Updated: 2024/10/29 12:33:32 by jucoelho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
-
-void	ft_lstadd_front(t_list **lst, t_list *new)
+int	ft_isprint(int c)
 {
-	new->next = *lst;
-	*lst = new;
+	return (c >= 32 && c <= 126);
 }

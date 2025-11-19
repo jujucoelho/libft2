@@ -1,26 +1,33 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstadd_back_bonus.c                             :+:      :+:    :+:   */
+/*   ft_calloc.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jucoelho <juliacoelhobrandao@gmail.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/28 21:19:53 by jucoelho          #+#    #+#             */
-/*   Updated: 2025/06/02 21:32:21 by jucoelho         ###   ########.fr       */
+/*   Created: 2024/11/11 13:10:45 by jucoelho          #+#    #+#             */
+/*   Updated: 2024/11/24 22:13:32 by jucoelho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	ft_lstadd_back(t_list **lst, t_list *new)
+void	*ft_calloc(size_t nmemb, size_t size)
 {
-	t_list	*last;
+	void	*array;
+	size_t	nmemb_size;
 
-	if (*lst == NULL)
-		*lst = new;
-	else
+	if (nmemb == 0 || size == 0)
 	{
-		last = ft_lstlast(*lst);
-		last->next = new;
+		nmemb = 1;
+		size = 1;
 	}
+	if (nmemb > SIZE_MAX / size)
+		return (NULL);
+	nmemb_size = nmemb * size;
+	array = (char *)malloc ((sizeof(char)) * nmemb_size);
+	if (!array)
+		return (NULL);
+	ft_bzero(array, nmemb_size);
+	return (array);
 }
